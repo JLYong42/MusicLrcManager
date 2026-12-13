@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <title>MusicLrcManager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">ML</span>
+        <span class="brandname">MusicLrcManager</span>
+      </div>
+
+      <div class="libbox">
+        <select id="libSelect" title="切换音乐库"></select>
+        <button id="btnAddLib" class="btn ghost" title="添加音乐库">添加库</button>
+      </div>
+
+      <div class="seg" id="filterSeg" role="tablist">
+        <button data-filter="all" class="on">全部</button>
+        <button data-filter="unmatched">未匹配</button>
+        <button data-filter="songOnly">缺歌词</button>
+        <button data-filter="lyricOnly">缺歌曲</button>
+      </div>
+
+      <div class="topright">
+        <span id="scanHint" class="scanhint"></span>
+        <button id="btnTheme" class="btn ghost icon" title="切换主题">◐</button>
+        <button id="btnRefresh" class="btn ghost icon" title="重新扫描 (F5)">⟳</button>
+      </div>
+    </header>
+
+    <div class="sortbar">
+      <span class="sortlabel">排序</span>
+      <div id="sortChain" class="chain"></div>
+      <button id="btnResetSort" class="linkbtn">重置</button>
+    </div>
+
+    <main class="panes" id="panes">
+      <section class="pane pane-pair" id="panePair">
+        <div class="scroller" id="pairScroll">
+          <div class="phead" id="pairHead">
+            <div class="lefthead">
+              <div class="hcell" data-col="file" data-key="file">文件名<i class="arrow"></i><span class="rs" data-col="file"></span></div>
+              <div class="hcell" data-col="title" data-key="title">名称<i class="arrow"></i><span class="rs" data-col="title"></span></div>
+              <div class="hcell" data-col="album" data-key="album">专辑<i class="arrow"></i><span class="rs" data-col="album"></span></div>
+              <div class="hcell" data-col="artist" data-key="artist">艺术家<i class="arrow"></i><span class="rs" data-col="artist"></span></div>
+              <div class="hcell" data-col="albumArtist" data-key="albumArtist">专辑艺术家<i class="arrow"></i></div>
+            </div>
+            <div class="midhead">
+              <div class="hcell" data-key="file">歌词文件<i class="arrow"></i></div>
+            </div>
+            <div class="colsplit" id="colSplit" title="拖动调整左右列表宽度"></div>
+          </div>
+          <div class="pbody" id="pairBody"></div>
+        </div>
+      </section>
+
+      <div class="vsplit" data-split="pair"></div>
+
+      <section class="pane pane-right" id="paneRight">
+        <div class="edhead" id="edHead">
+          <div class="edtitle">
+            <span class="fname" id="edName">未选择</span>
+            <span class="meta" id="edMeta"></span>
+          </div>
+          <div class="edstate" id="edState"></div>
+        </div>
+        <div class="edbody" id="edBody">
+          <div class="gutter" id="gutter"></div>
+          <textarea id="editor" spellcheck="false" disabled></textarea>
+          <div class="edempty" id="edEmpty">从左侧或中间选择一行</div>
+        </div>
+        <div class="edfoot">
+          <span id="edPos">第 1 行</span>
+          <span id="edLines"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <span class="path" id="statusPath">未选择音乐库</span>
+      <span class="counts" id="statusCounts"></span>
+      <span class="msg" id="statusMsg"></span>
+    </footer>
+  </div>
+
+  <div id="ctxMenu" class="ctx hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <div class="welcome hidden" id="welcome">
+    <div class="welcome-card">
+      <div class="wlogo">ML</div>
+      <h1>MusicLrcManager</h1>
+      <p>选择一个存放音乐和歌词的文件夹。程序会递归扫描其中的音频与 <code>.lrc</code>，按文件名把它们配成一行。</p>
+      <button id="btnPick" class="btn primary">选择音乐文件夹</button>
+      <p class="tiny">不会修改任何文件，除非你在右栏里按 Ctrl+S 保存歌词。</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

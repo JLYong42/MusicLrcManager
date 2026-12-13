@@ -1,0 +1,22 @@
+{
+  "name": "musiclrcmanager",
+  "productName": "MusicLrcManager",
+  "version": "1.0.1",
+  "description": "MusicLrcManager - 音乐与歌词配对整理工具",
+  "main": "src/main/main.js",
+  "author": "MusicLrcManager",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "node scripts/pack-win.js"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "iconv-lite": "^0.6.3",
+    "music-metadata": "^7.14.0"
+  },
+  "devDependencies": {
+    "electron": "^32.2.7",
+    "resedit": "^3.1.1"
+  }
+}
