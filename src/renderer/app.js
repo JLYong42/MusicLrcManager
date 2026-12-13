@@ -587,12 +587,16 @@ function showContextMenu(x, y, row, side) {
     { label: '重命名', key: 'F2', action: () => startRename(row, side) },
     { sep: true },
     {
-      label: '在资源管理器中显示',
+      label: '打开所在文件夹',
       action: async () => {
-        const r = await api.reveal(file)
-        if (r && r.ok === false) {
-          toast(r.error)
-          if (r.error.includes('不存在')) scan({ silent: true })
+        try {
+          const r = await api.openFolder(file)
+          if (r && r.ok === false) {
+            toast(r.error)
+            if (r.error.includes('不存在')) scan({ silent: true })
+          }
+        } catch (err) {
+          toast(`打开失败：${err && err.message ? err.message : '未知错误'}`)
         }
       }
     },

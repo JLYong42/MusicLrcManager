@@ -16,7 +16,7 @@ contextBridge.exposeInMainWorld('api', {
 
   rename: (path, newBase) => ipcRenderer.invoke('file:rename', { path, newBase }),
   trash: (path) => ipcRenderer.invoke('file:trash', { path }),
-  reveal: (path) => ipcRenderer.invoke('file:reveal', { path }),
+  openFolder: (path) => ipcRenderer.invoke('file:openFolder', { path }),
   openPath: (path) => ipcRenderer.invoke('file:open', { path }),
   copyText: (text) => ipcRenderer.invoke('clipboard:write', { text }),
   confirm: (options) => ipcRenderer.invoke('dialog:confirm', options),

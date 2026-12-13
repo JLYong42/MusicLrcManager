@@ -51,10 +51,9 @@ npm run pack:win
 
 ```bash
 node scripts/test-core.js
-node scripts/test-reveal.js
 ```
 
-覆盖：GBK/UTF-8 编码判定与往返写回、CRLF 保留、FLAC 标签读取、配对计数、大小写敏感匹配、自然排序；以及「在资源管理器中显示」的 `explorer /select` 参数格式与回退分支。
+覆盖：GBK/UTF-8 编码判定与往返写回、CRLF 保留、FLAC 标签读取、配对计数、大小写敏感匹配、自然排序。
 
 界面回归用 xvfb 截图：
 
@@ -73,7 +72,6 @@ src/preload/preload.js contextBridge 暴露的 API
 src/renderer/         index.html / styles.css / app.js（无框架）
 scripts/pack-win.js   交叉打包
 scripts/test-core.js  核心逻辑自测
-scripts/test-reveal.js 资源管理器定位命令自测
 scripts/eval-*.js     xvfb 下的界面回归脚本（配 MM_EVAL 使用）
 ```
 
@@ -101,3 +99,15 @@ scripts/eval-*.js     xvfb 下的界面回归脚本（配 MM_EVAL 使用）
 - 未签名：SmartScreen 会提示
 - 交叉打包：exe 的内嵌图标与版本信息已写入，但未经过 Windows 侧运行验证（功能冒烟测试在 Linux 上以同一份生产依赖完成）
 - 5000 首以内不做虚拟滚动；超过 8000 首会提示分库
+
+## 「打开所在文件夹」打不开时
+
+右键菜单用的是 `shell.openPath(目录)`，走 Windows ShellExecute，正常情况下不需要额外程序。失败时看日志：
+
+```
+%APPDATA%\MusicLrcManager\open.log
+```
+
+每条记录包含目录、是否成功与错误描述。若日志显示 `ok:false` 且 `error` 为 "A required tool could not be found"，说明系统的默认文件管理器关联被改坏了（例如某个第三方文件管理器卸载后没还回去），在「设置 → 应用 → 默认应用」里把「文件资源管理器」恢复即可。
+
+> 早期版本提供过「在资源管理器中显示」（`explorer.exe /select`），在当前环境下会被系统拦掉，已移除，只保留打开文件夹。

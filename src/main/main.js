@@ -8,7 +8,6 @@ const chokidar = require('chokidar')
 const store = require('./store')
 const library = require('./library')
 const lrc = require('./lrc')
-const { revealItem } = require('./reveal')
 
 let win = null
 let watcher = null
@@ -16,6 +15,28 @@ let watchTimer = null
 let editorDirty = false
 let allowClose = false
 let saveAndQuitPending = false
+
+const REVEAL_LOG_LIMIT = 64 * 1024
+
+/**
+ * 记录「打开所在文件夹」的实际执行情况，便于用户反馈问题时定位。
+ * 写到 userData/open.log，超过 64KB 自动清空重来。
+ */
+function logOpen(entry) {
+  try {
+    const file = path.join(app.getPath('userData'), 'open.log')
+    try {
+      const st = fsSync.statSync(file)
+      if (st.size > REVEAL_LOG_LIMIT) fsSync.unlinkSync(file)
+    } catch {
+      /* 文件不存在，正常继续 */
+    }
+    const line = `${new Date().toISOString()} ${JSON.stringify(entry)}\n`
+    fsSync.appendFileSync(file, line)
+  } catch {
+    /* 日志失败不能影响主流程 */
+  }
+}
 
 /**
  * 从旧版（MusicManager）沿用配置：新配置不存在时，把旧目录里的 config.json 复制过来，
@@ -273,13 +294,15 @@ function registerIpc() {
     }
   })
 
-  ipcMain.handle('file:reveal', (_e, { path: file }) => {
+  ipcMain.handle('file:openFolder', async (_e, { path: file }) => {
     try {
-      if (!file || !fsSync.existsSync(file)) {
-        return { ok: false, error: '文件不存在，可能已在外部被移动或重命名' }
+      const dir = path.dirname(file)
+      if (!fsSync.existsSync(dir)) {
+        return { ok: false, error: '所在文件夹不存在，可能已被移动或删除' }
       }
-      revealItem(file, { shell })
-      return { ok: true }
+      const err = await shell.openPath(dir)
+      logOpen({ stage: 'openFolder', ok: !err, dir, error: err || undefined })
+      return err ? { ok: false, error: err } : { ok: true }
     } catch (err) {
       return { ok: false, error: err.message }
     }
