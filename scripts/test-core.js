@@ -10,7 +10,7 @@ const iconv = require('iconv-lite')
 const lrc = require('../src/main/lrc')
 const library = require('../src/main/library')
 
-const ROOT = '/workspace/fixtures/music'
+const ROOT = path.join(__dirname, '../test/fixtures')
 
 async function testEncoding() {
   const gbkFile = path.join(ROOT, '周杰伦/叶惠美/02 - 晴天.lrc')

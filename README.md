@@ -53,7 +53,7 @@ npm run pack:win
 node scripts/test-core.js
 ```
 
-覆盖：GBK/UTF-8 编码判定与往返写回、CRLF 保留、FLAC 标签读取、配对计数、大小写敏感匹配、自然排序。
+覆盖：GBK/UTF-8 编码判定与往返写回、CRLF 保留、FLAC 标签读取、配对计数、大小写敏感匹配、自然排序。夹具位于 `test/fixtures/`，随仓库分发。
 
 界面回归用 xvfb 截图：
 
@@ -94,11 +94,15 @@ scripts/eval-*.js     xvfb 下的界面回归脚本（配 MM_EVAL 使用）
 - Windows：`%APPDATA%\MusicLrcManager\config.json`
 - 删除配置即恢复首次启动状态
 
+## 交接
+
+接手开发请看 [HANDOFF.md](HANDOFF.md)：工程地图、已定稿的设计决策、踩过的坑、测试与打包说明。
+
 ## 已知限制
 
 - 未签名：SmartScreen 会提示
 - 交叉打包：exe 的内嵌图标与版本信息已写入，但未经过 Windows 侧运行验证（功能冒烟测试在 Linux 上以同一份生产依赖完成）
-- 5000 首以内不做虚拟滚动；超过 8000 首会提示分库
+- 5000 首以内不做虚拟滚动（普通表格渲染，更大量级会变慢）
 
 ## 「打开所在文件夹」打不开时
 
